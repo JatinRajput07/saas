@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  DB_HOST: "postgres-service"
+  DB_PORT: "5432"
+  DB_NAME: "enterprise_db"
+  REDIS_HOST: "redis-service"
+  REDIS_PORT: "6379"
+  NATS_URL: "nats://nats-service:4222"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-secret
+type: Opaque
+data:
+  DB_USERNAME: cG9zdGdyZXM=   # base64 encoded "postgres"
+  DB_PASSWORD: cG9zdGdyZXM=   # base64 encoded "postgres"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: jwt-secret
+type: Opaque
+data:
+  JWT_SECRET: c3VwZXJfc2VjcmV0X2p3dF9rZXk=  # base64 encoded
+  JWT_REFRESH_SECRET: c3VwZXJfcmVmcmVzaF9qd3Rfa2V5  # base64 encoded
